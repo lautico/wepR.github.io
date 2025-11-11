@@ -1,0 +1,372 @@
+/* Reset simple */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+:root {
+    --font-body: 'Inter', Arial, sans-serif;
+    --font-head: 'Playfair Display', Georgia, serif;
+    --brand-900: #7a1414;
+    --brand-700: #b22222;
+    --cream: #fdf5e6;
+    --muted: #666;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: #222;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.logo {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--brand-900);
+    letter-spacing: 0.6px;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background-color: var(--cream);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+header .logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* Estilos formulario de reservas */
+.reservation-form {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    max-width: 900px;
+    margin: 24px auto 0;
+}
+
+/* Asegurar que elementos con atributo hidden no ocupen espacio ni intercepten eventos */
+[hidden] {
+    display: none !important;
+}
+
+/* Poner el formulario por encima de overlays si por alguna razón quedan visibles */
+.reservation-form {
+    position: relative;
+    z-index: 2400;
+}
+
+.reservation-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.reservation-form .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--brand-900);
+}
+
+.reservation-form input,
+.reservation-form select,
+.reservation-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus,
+.reservation-form textarea:focus {
+    outline: none;
+    border-color: var(--brand-700);
+    box-shadow: 0 6px 18px rgba(178, 34, 34, 0.08);
+}
+
+.reservation-form .form-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.res-status {
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .reservation-form .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-form {
+        padding: 20px;
+        margin: 12px auto 0;
+    }
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: #161616;
+    font-weight: 500;
+}
+
+header .btn-reservar {
+    background-color: #b22222;
+    /* rojo oscuro */
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    /* ocupa toda la altura de la pantalla */
+    background-image: url("imagenes/fondo.jpg");
+    /* ruta a tu imagen */
+    background-size: cover;
+    /* que la imagen cubra toda la sección */
+    background-position: center;
+    /* centrada */
+    background-repeat: no-repeat;
+    /* no repetir */
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* capa oscura encima */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 20px;
+}
+
+.btn-ver-menu {
+    background-color: #b22222;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-ver-menu:hover {
+    background-color: #8b1a1a;
+}
+
+/* Ocultar el botón "Ver Menú" que aparece centrado en el hero.
+   Si prefieres eliminarlo del HTML en vez de ocultarlo por CSS,
+   quita el elemento `<a class="btn-ver-menu">` en `index.html`.
+*/
+.btn-ver-menu {
+    display: none !important;
+}
+
+/* navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* logo centered visually; hamburger is positioned separately */
+    z-index: 1200;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #1f1d1d;
+}
+
+/* hamburguesa */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 2300;
+    /* posicionar en esquina superior izquierda */
+    position: fixed;
+    top: 16px;
+    left: 16px;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background: #222;
+    border-radius: 2px;
+    transition: all .3s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 4px);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(4px, -4px);
+}
+
+/* overlay (fondo completo cuando abre menú) */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.25);
+    /* backdrop-filter desenfoca el fondo detrás del overlay (frosted glass effect) */
+    backdrop-filter: blur(6px) saturate(120%);
+    -webkit-backdrop-filter: blur(6px) saturate(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+    z-index: 2200;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* panel central del menú */
+.menu-panel {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.98);
+    width: min(900px, 90vw);
+    max-height: 80vh;
+    overflow: auto;
+    padding: 30px 28px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    color: #111;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+    opacity: 0;
+    transition: opacity .35s ease, transform .35s ease;
+    z-index: 2300;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-panel[aria-hidden="false"],
+.menu-panel.open {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* botón cerrar “X” */
+.menu-close {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: #333;
+    font-size: 36px;
+    cursor: pointer;
+    padding: 6px;
+}
+
+/* links de navegación */
+.menu-grid {
+    margin-top: 6px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px 28px;
+    align-items: center;
+    justify-items: center;
+    padding: 8px 6px 18px 6px;
+}
+
+.menu-grid a {
+    color: #222;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    width: 100%;
+    text-align: center;
+    transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.menu-grid a:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Mejora visual de botones */
+.btn-ver-menu {
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(178, 34, 34, 0.14);
+    font-weight: 600;
+}
+
+@media (max-width: 520px) {
+    .menu-panel {
+        width: 95vw;
+        padding: 18px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header .logo {
+        font-size: 20px;
+    }
+}

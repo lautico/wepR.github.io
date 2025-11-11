@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante</title>
+    <!-- Fuentes: Inter para el cuerpo y Playfair Display para títulos -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span>Restaurante americano</span>
+        </div>
+    </header>
+
+
+    <!-- Botón hamburguesa (se posiciona en CSS en la esquina superior izquierda) -->
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <!-- Overlay que desenfoca/dim the background -->
+    <div class="menu-overlay" id="menu-overlay" hidden></div>
+
+    <!-- Panel central del menú (aparece al abrir) -->
+    <div class="menu-panel" id="menu-panel" aria-hidden="true" hidden>
+        <button class="menu-close" id="menu-close" aria-label="Cerrar menú">&times;</button>
+        <nav class="menu-grid" role="navigation" aria-label="Menú principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#menu">Menú</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#reservas">Reservas</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#ubicacion">Ubicación</a>
+        </nav>
+    </div>
+
+
+    <!-- Hero / Imagen principal -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>DON GUSTO</h1>
+            <p>Disfruta de la mejor comida en un ambiente único</p>
+            <a href="#menu" class="btn-ver-menu">Ver Menú</a>
+        </div>
+    </section>
+
+
+    <!-- Sección Nosotros -->
+    <section id="sobre-nosotros" class="sobre-nosotros">
+        <h2>Sobre Nosotros</h2>
+        <p>
+            Somos un restaurante inspirado en los sabores de todo el continente americano,
+            combinando tradición, creatividad y pasión gastronómica.
+        </p>
+    </section>
+
+    <!-- Sección Menú -->
+    <section id="menu">
+        <h2>Menú Destacado</h2>
+        <p>Aquí irán tus platos más representativos con fotos y precios.</p>
+    </section>
+
+    <!-- Sección Reservas -->
+    <section id="reservas">
+        <div class="container">
+            <h2>Reservas</h2>
+            <p>Reserva tu mesa con antelación. Completa el siguiente formulario y te confirmaremos la disponibilidad.
+            </p>
+            <form id="reservation-form" class="reservation-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-name">Nombre</label>
+                        <input type="text" id="res-name" name="name" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label for="res-phone">Teléfono</label>
+                        <input type="tel" id="res-phone" name="phone" required placeholder="Teléfono o celular">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-email">Email</label>
+                        <input type="email" id="res-email" name="email" placeholder="tu@ejemplo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="res-date">Fecha</label>
+                        <input type="date" id="res-date" name="date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="res-time">Hora</label>
+                        <input type="time" id="res-time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-party">Personas</label>
+                        <select id="res-party" name="party" required>
+                            <option value="">Seleccione</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                            <option>6+</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="res-message">Comentarios (opcional)</label>
+                    <textarea id="res-message" name="message" rows="4"
+                        placeholder="Alergias, preferencias, celebraciones..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Enviar Reserva</button>
+                    <div id="res-status" class="res-status" aria-live="polite"></div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer / Pie de página -->
+    <footer>
+        <p>© 2025 Mi Restaurante | Todos los derechos reservados</p>
+    </footer>
+    <script>
+        // Menú hamburguesa (accesibilidad y overlay)
+        const hamburger = document.getElementById('hamburger');
+        const menuPanel = document.getElementById('menu-panel');
+        const menuClose = document.getElementById('menu-close');
+        const overlay = document.getElementById('menu-overlay');
+
+        function openMenu() {
+            menuPanel.hidden = false;
+            menuPanel.setAttribute('aria-hidden', 'false');
+            menuPanel.classList.add('open');
+            overlay.hidden = false;
+            overlay.classList.add('active');
+            hamburger.classList.add('open');
+            hamburger.setAttribute('aria-expanded', 'true');
+            document.documentElement.style.overflow = 'hidden';
+            const firstLink = menuPanel.querySelector('a');
+            if (firstLink) firstLink.focus();
+        }
+
+        function closeMenu() {
+            menuPanel.classList.remove('open');
+            overlay.classList.remove('active');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+            document.documentElement.style.overflow = '';
+            menuPanel.setAttribute('aria-hidden', 'true');
+            setTimeout(() => {
+                overlay.hidden = true;
+                menuPanel.hidden = true;
+            }, 350);
+            hamburger.focus();
+        }
+
+        hamburger.addEventListener('click', () => {
+            if (menuPanel.classList.contains('open')) closeMenu();
+            else openMenu();
+        });
+        menuClose.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menuPanel.classList.contains('open')) closeMenu();
+        });
+
+        // Formulario de reservas: validación básica y envío a Google Sheets vía Apps Script
+        // Paso importante: despliega el Apps Script (ver README_GOOGLE_SHEETS.md) y pega la URL aquí.
+        <script>
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwYslYdAob1YEdNJ-dMO_8iQSS_3jT1kt0lncBO47CyhNb8yU1IzBqEdeGs-0VkO1yLgA/exec';
+
+            const reservationForm = document.getElementById('reservation-form');
+            if (reservationForm) {
+    const statusEl = document.getElementById('res-status');
+    reservationForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+            const name = document.getElementById('res-name').value.trim();
+            const phone = document.getElementById('res-phone').value.trim();
+            const email = document.getElementById('res-email').value.trim();
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const party = document.getElementById('res-party').value;
+            const message = document.getElementById('res-message').value.trim();
+
+            if (!name || !phone || !date || !time || !party) {
+                statusEl.textContent = 'Por favor completa los campos obligatorios.';
+            statusEl.style.color = '#b22222';
+            return;
+        }
+
+            statusEl.textContent = 'Enviando reserva...';
+            statusEl.style.color = 'inherit';
+
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('phone', phone);
+            formData.append('email', email);
+            formData.append('date', date);
+            formData.append('time', time);
+            formData.append('party', party);
+            formData.append('message', message);
+
+            try {
+            const res = await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+            mode: 'no-cors',
+            body: formData
+            });
+
+            // Con no-cors, no hay respuesta legible, asumimos éxito si no lanza error
+            statusEl.textContent = '¡Reserva enviada! Te contactaremos para confirmar.';
+            statusEl.style.color = 'green';
+            reservationForm.reset();
+        } catch (err) {
+                console.error(err);
+            statusEl.textContent = 'Error al enviar la reserva. Intenta más tarde.';
+            statusEl.style.color = '#b22222';
+        }
+    });
+}
+    </script>
+
+
+
+
+
+
+
+</body>
+
+</html>
+https://script.google.com/macros/s/AKfycbz-NuR-mKRc-_0nUfybaakF14Ws8cl7jK9KGrF-CtDV2fLk0LQhFcuq4IW_PGgQMHe4hw/exec
